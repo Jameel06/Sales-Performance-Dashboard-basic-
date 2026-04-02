@@ -12,7 +12,7 @@ def load_data():
 # -------------------------
 def clean_data(df):
     df = df.drop_duplicates()
-    df = df.fillna(method='ffill')
+    df = df.ffill()
     df['ORDERDATE'] = pd.to_datetime(df['ORDERDATE'])
     return df
 
